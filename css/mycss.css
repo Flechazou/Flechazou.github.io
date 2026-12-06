@@ -374,6 +374,21 @@ body::before {
     transition: opacity 0.8s ease;
     pointer-events: none;
 }
+/* 手机端：视频居中不全屏，背景色 #E7F2C0 */
+@media (max-width: 768px) {
+    #video-loader {
+        background: #E7F2C0;
+    }
+    #video-loader video {
+        position: relative;
+        inset: auto;
+        width: auto;
+        height: auto;
+        max-width: 90%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+}
 /* 文章页卡片背景：已统一到上方毛玻璃样式 */
 
 
@@ -403,4 +418,10 @@ body::before {
 .post-content h1,
 .post-content h2 {
   color: #469be0 !important;
+}
+
+/* 文章正文字体调大（默认 14px） */
+#article-container.post-content {
+  font-size: 17px;
+  line-height: 1.8;
 }

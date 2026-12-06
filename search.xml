@@ -4,11 +4,40 @@
   
     
     <entry>
+      <title>RVC-webui学习</title>
+      <link href="/2026/12/06/rvc-webui/"/>
+      <url>/2026/12/06/rvc-webui/</url>
+      
+        <content type="html"><![CDATA[<p><img src="/img/%E5%AD%A4%E6%A0%91.jpg" alt="RVC-webui 封面"></p><p>rvc-webui是一个基于检索式语音转换（Retrieval-based Voice Conversion）技术的开源项目，提供了从语音模型训练到实时推理的全流程解决方案。该工具特别适合内容创作者、音频工程师和AI爱好者，通过直观的Web界面实现专业级语音转换效果。<br>适用场景：个性化语音定制，方言模型构建，特定音色训练。</p><h2 id="Quick-Start-mac专用"><a href="#Quick-Start-mac专用" class="headerlink" title="Quick Start(mac专用)"></a>Quick Start(mac专用)</h2><h3 id="克隆Git仓库"><a href="#克隆Git仓库" class="headerlink" title="克隆Git仓库"></a>克隆Git仓库</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$ git <span class="built_in">clone</span> https://gitcode.com/gh_mirrors/rv/rvc-webui </span><br><span class="line">$ <span class="built_in">cd</span> rvc-webui</span><br></pre></td></tr></table></figure><h3 id="创建环境-激活虚拟环境（python最好选3-10版本）"><a href="#创建环境-激活虚拟环境（python最好选3-10版本）" class="headerlink" title="创建环境 激活虚拟环境（python最好选3.10版本）"></a>创建环境 激活虚拟环境（python最好选3.10版本）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$ python -m venv venv</span><br><span class="line">$ <span class="built_in">source</span> venv/bin/activate</span><br></pre></td></tr></table></figure><h3 id="安装依赖包"><a href="#安装依赖包" class="headerlink" title="安装依赖包"></a>安装依赖包</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ pip install -r requirements/main.txt</span><br></pre></td></tr></table></figure><h3 id="安装开发环境（可选）"><a href="#安装开发环境（可选）" class="headerlink" title="安装开发环境（可选）"></a>安装开发环境（可选）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ pip install -r requirements/dev.txt</span><br></pre></td></tr></table></figure><h3 id="启动应用"><a href="#启动应用" class="headerlink" title="启动应用"></a>启动应用</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ bash webui.sh</span><br></pre></td></tr></table></figure><h3 id="训练模型（点击终端给出的网址）"><a href="#训练模型（点击终端给出的网址）" class="headerlink" title="训练模型（点击终端给出的网址）"></a>训练模型（点击终端给出的网址）</h3><p>1.Training标签 Model Name命名<br>2.文件models&#x2F;training 放入你的音频素材<br>3.Dataset glob输入 （按键option+command+c）你的wav绝对地址（必须是wav文件）单个文件就输入具体文件名 多个就用models&#x2F;training&#x2F;*.wav<br>4.Batch size改成1 cpu改成2<br>5.epocts看自己想要训练多少轮<br>6.点击Train 看终端或者当前界面 完成后 Train index（可以看models&#x2F;checkpoints生成相应的.pth index文件）</p><p><img src="/img/training.jpg" alt="训练模型界面"></p><h3 id="转换其他音频"><a href="#转换其他音频" class="headerlink" title="转换其他音频"></a>转换其他音频</h3><p>1.点击inference标签<br>2.Model选择生成的.pth文件<br>3.Source Audio 输入你要转换的音频文件绝对地址<br>4.infer 等待训练<br>5.outputs可以看到转换的文件</p><p><img src="/img/inference.jpg" alt="音频转换界面"></p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 学习笔记 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> RVC </tag>
+            
+            <tag> 语音转换 </tag>
+            
+            <tag> AI </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Test2</title>
       <link href="/2026/03/14/Test2/"/>
       <url>/2026/03/14/Test2/</url>
       
-        <content type="html"><![CDATA[<h1 id="一级标题"><a href="#一级标题" class="headerlink" title="一级标题"></a>一级标题</h1><p>这是我的第一篇测试文章～</p><h2 id="二级标题"><a href="#二级标题" class="headerlink" title="二级标题"></a>二级标题</h2><p>可以加一些正文内容，比如：</p><ul><li>列表项 1</li><li>列表项 2</li></ul><p><strong>加粗文字</strong>、<em>斜体文字</em>、<code>代码片段</code></p><blockquote><p>引用块，让内容更有层次感</p></blockquote><p><img src="https://picsum.photos/600/300" alt="图片描述">  # 插入图片</p><hr><p>分割线，区分不同内容区域</p>]]></content>
+        <content type="html"><![CDATA[<p><img src="/img/%E6%AC%A1%E5%85%83.jpg" alt="Test2 封面"></p><h1 id="一级标题"><a href="#一级标题" class="headerlink" title="一级标题"></a>一级标题</h1><p>这是我的第一篇测试文章～</p><h2 id="二级标题"><a href="#二级标题" class="headerlink" title="二级标题"></a>二级标题</h2><p>可以加一些正文内容，比如：</p><ul><li>列表项 1</li><li>列表项 2</li></ul><p><strong>加粗文字</strong>、<em>斜体文字</em>、<code>代码片段</code></p><blockquote><p>引用块，让内容更有层次感</p></blockquote><p><img src="https://picsum.photos/600/300" alt="图片描述">  # 插入图片</p><hr><p>分割线，区分不同内容区域</p>]]></content>
       
       
       <categories>
@@ -27,19 +56,6 @@
             <tag> 教程 </tag>
             
         </tags>
-      
-    </entry>
-    
-    
-    
-    <entry>
-      <title>Hello World</title>
-      <link href="/2026/03/13/hello-world/"/>
-      <url>/2026/03/13/hello-world/</url>
-      
-        <content type="html"><![CDATA[<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p><h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p><h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p><h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p><h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>]]></content>
-      
-      
       
     </entry>
     
