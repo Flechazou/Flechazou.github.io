@@ -1,14 +1,15 @@
-/* 滚动条 */
+/* ===== 原自定义滚动条样式（已注释，当前改为隐藏滚动条但保留滚动功能） =====
+// 滚动条
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
- 
+
 ::-webkit-scrollbar-track {
   background-color: rgba(73, 177, 245, 0.2);
   border-radius: 2em;
 }
- 
+
 ::-webkit-scrollbar-thumb {
   background-color: #49b1f5;
   background-image: -webkit-linear-gradient(
@@ -23,9 +24,21 @@
   );
   border-radius: 2em;
 }
- 
+
 ::-webkit-scrollbar-corner {
   background-color: transparent;
+}
+===== 原自定义滚动条样式结束 ===== */
+
+/* 隐藏滚动条（保留滚轮滚动功能） */
+::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none;
+}
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
  
 ::-moz-selection {
@@ -92,16 +105,190 @@
 #footer:before {
     background-color: rgba(0, 0, 0, 0);
 }
-/* 文章页背景 */
+/* ===== 旧版卡片样式存档（已注释掉，不生效；仅供参考/恢复。当前生效的是下方“统一卡片样式”） ===== */
+/*
+// 文章页背景
 .layout_post>#post {
-    /* 以下代表白色透明度为0.3 */
+    // 以下代表白色透明度为0.3
     background: rgba(255,255,255,.3);
 }
 
-/* 所有背景（包括首页卡片、文章页、页面页等） */
+// 所有背景（包括首页卡片、文章页、页面页等）
 #aside_content .card-widget, #recent-posts>.recent-post-item, .layout_page>div:first-child:not(.recent-posts), .layout_post>#page, .layout_post>#post, .read-mode .layout_post>#post{
-    /* 以下代表白色透明度为0.3 */
+    // 以下代表白色透明度为0.3
     background: rgba(255,255,255,.3);
+}
+
+// 文章卡片透明度
+// 第一步：定义渐变动画（对应你第二个截图的 Gradient 动画）
+@-webkit-keyframes Gradient {
+  0% {
+    background-position: 0 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+@keyframes Gradient {  // 兼容非webkit浏览器（比如Firefox）
+  0% {
+    background-position: 0 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+// 第二步：修改文章卡片样式，添加渐变+动画
+#recent-posts>.recent-post-item {
+  // 渐变背景（替换原有纯色），加透明度
+  background: linear-gradient(-45deg, #e0bcffdd, #ffd3f0dd, #d5bdffdd, #ffdafedd) !important;
+  // 渐变背景尺寸（让动画有移动空间）
+  background-size: 400% 400%;
+  // 绑定上面定义的 Gradient 动画，15秒循环播放，匀速
+  -webkit-animation: Gradient 15s ease infinite;
+  animation: Gradient 15s ease infinite;
+  // 保留原有毛玻璃和圆角
+  backdrop-filter: blur(3px);
+  border-radius: 12px;
+}
+
+// 暗色主题适配（可选，保持深色背景+动效）
+[data-theme=dark] #recent-posts>.recent-post-item {
+  background: linear-gradient(-45deg, rgba(45, 10, 61, 0.8), rgba(65, 20, 81, 0.8), rgba(55, 15, 71, 0.8)) !important;
+  background-size: 400% 400%;
+  -webkit-animation: Gradient 15s ease infinite;
+  animation: Gradient 15s ease infinite;
+  backdrop-filter: blur(3px);
+  border-radius: 12px;
+}
+
+// 侧边栏卡片透明度
+#aside-content .card-widget {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(3px);
+    border-radius: 12px;
+}
+
+//分类页面
+.layout
+>#page {
+  background: linear-gradient(-45deg, #e0bcffdd, #ffd3f0dd, #d5bdffdd, #ffdafedd) ;
+}
+[data-theme=dark] .layout>#page {
+  background: rgba(45, 10, 61, 0.7) !important;
+}
+//归档页面
+.layout
+>#archive {
+  background: linear-gradient(-45deg, #e0bcffdd, #ffd3f0dd, #d5bdffdd, #ffdafedd) !important;
+}
+[data-theme=dark] .layout>#archive {
+  background: rgba(45, 10, 61, 0.7) !important;
+}
+//分类点进去的页面
+.layout>#category {
+  background: linear-gradient(-45deg, #e0bcffdd, #ffd3f0dd, #d5bdffdd, #ffdafedd) !important;
+}
+[data-theme=dark] .layout>#category {
+  background: rgba(45, 10, 61, 0.7) !important;
+}
+//标签点进去的页面
+.layout
+>#tag {
+  background: linear-gradient(-45deg, #e0bcffdd, #ffd3f0dd, #d5bdffdd, #ffdafedd) !important;
+}
+[data-theme=dark] .layout>#tag {
+  background: rgba(45, 10, 61, 0.7) !important;
+}
+
+// 文章页卡片透明度
+#post {
+    background: rgba(31, 79, 130, 0.326) !important;
+    backdrop-filter: blur(3px);
+    border-radius: 12px;
+}
+
+// 侧边栏卡片变暗
+#aside-content .card-widget {
+    background: rgba(0, 37, 60, 0.411) !important;  // 黑色半透明
+    color: #74cbd4 !important;  // 文字变白
+}
+
+// 侧边栏标题文字变白
+#aside-content .card-widget .card-title {
+    color: #ffffff !important;
+}
+
+// 侧边栏链接文字变浅色
+#aside-content .card-widget a {
+    color: #e0e0e0 !important;
+}
+
+// 侧边栏统计数字变白
+#aside-content .card-widget .item-count {
+    color: #418acacf !important;  // 金色数字
+}
+
+//主页文章列表页面卡片
+#recent-posts>.recent-post-items .recent-post-item{
+  background: linear-gradient(-45deg, #468ed5dd, #4bafe8dd, #d5bdffdd, #ffdafedd) !important;
+}
+[data-theme=dark] #recent-posts>.recent-post-items .recent-post-item{
+  background: rgba(45, 10, 61, 0.7) !important;
+}
+*/
+
+/* ===== 统一卡片样式：毛玻璃（亮色模式） ===== */
+.layout_post>#post,
+#aside-content .card-widget,
+#recent-posts .recent-post-item,
+.layout_page>div:first-child:not(.recent-posts),
+.layout_post>#page,
+.read-mode .layout_post>#post,
+.layout>#page,
+.layout>#archive,
+.layout>#category,
+.layout>#tag {
+    background: rgba(219, 234, 254, 0.75) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(191, 219, 254, 0.9);
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(31, 79, 130, 0.08);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+/* 首页文章卡片悬浮上移 */
+#recent-posts .recent-post-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(23, 89, 160, 0.589);
+}
+
+/* ===== 统一卡片样式：深色模式适配 ===== */
+[data-theme=dark] .layout_post>#post,
+[data-theme=dark] #aside-content .card-widget,
+[data-theme=dark] #recent-posts .recent-post-item,
+[data-theme=dark] .layout_page>div:first-child:not(.recent-posts),
+[data-theme=dark] .layout_post>#page,
+[data-theme=dark] .read-mode .layout_post>#post,
+[data-theme=dark] .layout>#page,
+[data-theme=dark] .layout>#archive,
+[data-theme=dark] .layout>#category,
+[data-theme=dark] .layout>#tag {
+    background: rgba(20, 22, 34, 0.6) !important;
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== 文章卡片 + 侧栏卡片：白天同款渐变（不透明；深色走统一深色规则覆盖） ===== */
+#recent-posts .recent-post-item,
+#aside-content .card-widget {
+    background: linear-gradient(135deg, #f0d9e9, #a6c1ee) !important;
 }
 
 #web_bg {
@@ -131,106 +318,63 @@ body::before {
     z-index: -1;
 }
 
-/* 文章卡片透明度 */
-/* 第一步：定义渐变动画（对应你第二个截图的 Gradient 动画） */
-@-webkit-keyframes Gradient {
-  0% {
-    background-position: 0 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0 50%;
-  }
-}
-@keyframes Gradient {  /* 兼容非webkit浏览器（比如Firefox） */
-  0% {
-    background-position: 0 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0 50%;
-  }
-}
+/* 首页文章卡片的渐变流动动画已移除，统一使用上方毛玻璃样式 */
 
-/* 第二步：修改文章卡片样式，添加渐变+动画 */
-#recent-posts>.recent-post-item {
-  /* 渐变背景（替换原有纯色），加透明度 */
-  background: linear-gradient(-45deg, #e0bcffdd, #ffd3f0dd, #d5bdffdd, #ffdafedd) !important;
-  /* 渐变背景尺寸（让动画有移动空间） */
-  background-size: 400% 400%;
-  /* 绑定上面定义的 Gradient 动画，15秒循环播放，匀速 */
-  -webkit-animation: Gradient 15s ease infinite;
-  animation: Gradient 15s ease infinite;
-  /* 保留原有毛玻璃和圆角 */
-  backdrop-filter: blur(3px);
-  border-radius: 12px;
-}
-
-/* 暗色主题适配（可选，保持深色背景+动效） */
-[data-theme=dark] #recent-posts>.recent-post-item {
-  background: linear-gradient(-45deg, rgba(45, 10, 61, 0.8), rgba(65, 20, 81, 0.8), rgba(55, 15, 71, 0.8)) !important;
-  background-size: 400% 400%;
-  -webkit-animation: Gradient 15s ease infinite;
-  animation: Gradient 15s ease infinite;
-  backdrop-filter: blur(3px);
-  border-radius: 12px;
-}
-
-/* 侧边栏卡片透明度 */
-#aside-content .card-widget {
-    background: rgba(255, 255, 255, 0.9) !important;
-    backdrop-filter: blur(3px);
-    border-radius: 12px;
-}
+/* 侧边栏卡片透明度：已统一到上方毛玻璃样式 */
 
 
-/*分类页面*/
-.layout
->#page {
-  background: linear-gradient(-45deg, #e0bcffdd, #ffd3f0dd, #d5bdffdd, #ffdafedd) ;
-}
-[data-theme=dark] .layout>#page {
-  background: rgba(45, 10, 61, 0.7) !important;
-}
-/*归档页面*/
-.layout
->#archive {
-  background: linear-gradient(-45deg, #e0bcffdd, #ffd3f0dd, #d5bdffdd, #ffdafedd) !important;
-}
-[data-theme=dark] .layout>#archive {
-  background: rgba(45, 10, 61, 0.7) !important;
-}
-/*分类点进去的页面*/
-.layout>#category {
-  background: linear-gradient(-45deg, #e0bcffdd, #ffd3f0dd, #d5bdffdd, #ffdafedd) !important;
-}
-[data-theme=dark] .layout>#category {
-  background: rgba(45, 10, 61, 0.7) !important;
-}
-/*标签点进去的页面*/
-.layout
->#tag {
-  background: linear-gradient(-45deg, #e0bcffdd, #ffd3f0dd, #d5bdffdd, #ffdafedd) !important;
-}
-[data-theme=dark] .layout>#tag {
-  background: rgba(45, 10, 61, 0.7) !important;
-}
+/* 各页面（分类/归档/标签）卡片背景：已统一到上方毛玻璃样式 */
 
 .layout.hide
 -aside {
  max-width:
  1600px;
 }
-/* 文章页卡片透明度 */
-#post {
-    background: rgba(31, 79, 130, 0.326) !important;
-    backdrop-filter: blur(3px);
-    border-radius: 12px;
+
+/* ===== 全屏视频加载动画 ===== */
+#video-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
+#video-loader video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+#video-skip {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    z-index: 2;
+    padding: 8px 18px;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    letter-spacing: 1px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    user-select: none;
+}
+#video-skip:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+#video-loader.fade-out {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+}
+/* 文章页卡片背景：已统一到上方毛玻璃样式 */
 
 
 /* 调整头像样式 */
@@ -240,33 +384,8 @@ body::before {
     border: 2px solid #fff; /* 白色边框 */
 }
 
-/* 侧边栏卡片变暗 */
-#aside-content .card-widget {
-    background: rgba(0, 37, 60, 0.411) !important;  /* 黑色半透明 */
-    color: #74cbd4 !important;  /* 文字变白 */
-}
-
-/* 侧边栏标题文字变白 */
-#aside-content .card-widget .card-title {
-    color: #ffffff !important;
-}
-
-/* 侧边栏链接文字变浅色 */
-#aside-content .card-widget a {
-    color: #e0e0e0 !important;
-}
-
-/* 侧边栏统计数字变白 */
-#aside-content .card-widget .item-count {
-    color: #418acacf !important;  /* 金色数字 */
-}
-/*主页文章列表页面卡片*/
-#recent-posts>.recent-post-items .recent-post-item{
-  background: linear-gradient(-45deg, #468ed5dd, #4bafe8dd, #d5bdffdd, #ffdafedd) !important;
-}
-[data-theme=dark] #recent-posts>.recent-post-items .recent-post-item{
-  background: rgba(45, 10, 61, 0.7) !important;
-}
+/* 侧边栏文字颜色：交给主题默认（亮/暗模式）处理，不再强制覆盖 */
+/* 主页文章列表卡片：已统一到上方毛玻璃样式 */
 /* 修改 Twikoo 评论区正文文字颜色 */
 .twikoo .tk-content {
   color: #ca5ca7 !important;
